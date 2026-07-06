@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Unsubscribe - News AI Agent{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto;">
+    <h2 style="margin-bottom: 20px;">Unsubscribe</h2>
+
+    <div class="card">
+        {% if message %}
+        <div class="msg msg-{{ message_type or 'info' }}">{{ message }}</div>
+        {% if message_type == 'success' %}
+        <p style="color:#666; text-align:center;">You will no longer receive news digests.</p>
+        {% endif %}
+        {% else %}
+        <p style="color:#666; margin-bottom: 16px;">Enter your email to unsubscribe from news digests.</p>
+        <form action="/unsubscribe" method="post">
+            <label for="email">Email Address</label>
+            <input type="email" name="email" id="email" required placeholder="you@example.com">
+            <button type="submit" class="btn btn-danger" style="width:100%;">Unsubscribe</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

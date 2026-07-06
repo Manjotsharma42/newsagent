@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+news_agent.db
+daily_news_log.txt
+node_modules/
+package-lock.json
+package.json

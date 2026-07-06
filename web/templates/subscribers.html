@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Subscribers - News AI Agent{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">Subscribers ({{ subscribers|length }})</h2>
+
+<div class="card">
+    {% if subscribers %}
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Language</th>
+                <th>Category</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Verified</th>
+                <th>Subscribed</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in subscribers %}
+            <tr>
+                <td>{{ sub.email }}</td>
+                <td>{{ sub.name or '-' }}</td>
+                <td>{{ sub.language }}</td>
+                <td>{{ sub.category }}</td>
+                <td>{{ sub.source }}</td>
+                <td><span class="badge {{ 'badge-active' if sub.is_active else 'badge-inactive' }}">{{ 'Active' if sub.is_active else 'Inactive' }}</span></td>
+                <td>{{ 'Yes' if sub.verified else 'No' }}</td>
+                <td>{{ sub.subscribed_at.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <form action="/admin/subscribers/{{ sub.id }}/toggle" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm {{ 'btn-danger' if sub.is_active else 'btn-primary' }}">
+                            {{ 'Deactivate' if sub.is_active else 'Activate' }}
+                        </button>
+                    </form>
+                    <form action="/admin/subscribers/{{ sub.id }}/delete" method="post" style="display:inline;" onsubmit="return confirm('Delete this subscriber?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888;">No subscribers yet. Share the /subscribe link to grow your list.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - News AI Agent{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">Dashboard</h2>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="value">{{ total_subs }}</div>
+        <div class="label">Total Subscribers</div>
+    </div>
+    <div class="stat-card">
+        <div class="value">{{ active_subs }}</div>
+        <div class="label">Active Subscribers</div>
+    </div>
+    <div class="stat-card">
+        <div class="value">{{ total_articles }}</div>
+        <div class="label">Articles Processed</div>
+    </div>
+    <div class="stat-card">
+        <div class="value">{{ today_deliveries }}</div>
+        <div class="label">Deliveries Today</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Manual Trigger</h2>
+    <form action="/admin/trigger" method="post" style="display:flex; gap:12px; align-items:end;">
+        <div style="flex:1;">
+            <label for="category">Category</label>
+            <select name="category" id="category">
+                <option value="general">General</option>
+                <option value="business">Business</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="health">Health</option>
+                <option value="science">Science</option>
+                <option value="sports">Sports</option>
+                <option value="technology">Technology</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label for="provider">Provider</label>
+            <select name="provider" id="provider">
+                <option value="newsapi">NewsAPI</option>
+                <option value="gnews">GNews</option>
+                <option value="guardian">The Guardian</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Run Now</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Recent Articles</h2>
+    {% if recent_articles %}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Source</th>
+                <th>Category</th>
+                <th>Processed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for article in recent_articles %}
+            <tr>
+                <td>{{ article.title[:60] }}{% if article.title|length > 60 %}...{% endif %}</td>
+                <td>{{ article.source }}</td>
+                <td><span class="badge badge-active">{{ article.category }}</span></td>
+                <td>{{ article.processed_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888;">No articles processed yet. Use the manual trigger to fetch news.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Recent Subscribers</h2>
+    {% if recent_subs %}
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Subscribed</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in recent_subs %}
+            <tr>
+                <td>{{ sub.email }}</td>
+                <td>{{ sub.name or '-' }}</td>
+                <td>{{ sub.category }}</td>
+                <td><span class="badge {{ 'badge-active' if sub.is_active else 'badge-inactive' }}">{{ 'Active' if sub.is_active else 'Inactive' }}</span></td>
+                <td>{{ sub.subscribed_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888;">No subscribers yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Scheduled Jobs</h2>
+    {% if schedules %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Cron</th>
+                <th>Category</th>
+                <th>Provider</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.cron_expression }}</td>
+                <td>{{ s.category }}</td>
+                <td>{{ s.provider }}</td>
+                <td><span class="badge {{ 'badge-enabled' if s.enabled else 'badge-disabled' }}">{{ 'Enabled' if s.enabled else 'Disabled' }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888;">No schedules configured.</p>
+    {% endif %}
+</div>
+{% endblock %}

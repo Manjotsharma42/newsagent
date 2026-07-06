@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Subscribe - News AI Agent{% endblock %}
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h2 style="margin-bottom: 20px;">Subscribe to News Digest</h2>
+    <p style="color:#666; margin-bottom: 20px;">Get daily news summaries delivered to your inbox.</p>
+
+    <div class="card">
+        {% if message %}
+        <div class="msg msg-{{ message_type or 'info' }}">{{ message }}</div>
+        {% endif %}
+        {% if not message or message_type == 'info' %}
+        <form action="/subscribe" method="post">
+            <label for="email">Email Address *</label>
+            <input type="email" name="email" id="email" required placeholder="you@example.com">
+
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" placeholder="Your name (optional)">
+
+            <div class="form-row">
+                <div>
+                    <label for="category">Category</label>
+                    <select name="category" id="category">
+                        {% for cat in categories %}
+                        <option value="{{ cat }}">{{ cat|capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="source">Source</label>
+                    <select name="source" id="source">
+                        {% for key, name in providers.items() %}
+                        <option value="{{ key }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label for="language">Language</label>
+                    <select name="language" id="language">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="delivery_method">Delivery</label>
+                    <select name="delivery_method" id="delivery_method">
+                        <option value="email">Email</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Subscribe</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

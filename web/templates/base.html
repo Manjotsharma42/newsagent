@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}News AI Agent{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f6fa; color: #333; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { background: #1a73e8; color: #fff; padding: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        header .container { display: flex; align-items: center; justify-content: space-between; }
+        header h1 { font-size: 1.4rem; font-weight: 600; }
+        header h1 a { color: #fff; text-decoration: none; }
+        nav a { color: rgba(255,255,255,0.85); text-decoration: none; margin-left: 20px; font-size: 0.9rem; }
+        nav a:hover { color: #fff; }
+        .main { padding: 24px 0; }
+        .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 20px; margin-bottom: 20px; }
+        .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #555; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-card { background: #fff; border-radius: 8px; padding: 20px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .stat-card .value { font-size: 2rem; font-weight: 700; color: #1a73e8; }
+        .stat-card .label { font-size: 0.85rem; color: #888; margin-top: 4px; }
+        .btn { display: inline-block; padding: 8px 16px; border-radius: 6px; font-size: 0.85rem; text-decoration: none; cursor: pointer; border: none; }
+        .btn-primary { background: #1a73e8; color: #fff; }
+        .btn-primary:hover { background: #1557b0; }
+        .btn-danger { background: #e74c3c; color: #fff; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-sm { padding: 4px 10px; font-size: 0.8rem; }
+        .msg { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+        .msg-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .msg-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .msg-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        th { font-weight: 600; color: #555; background: #f9f9f9; }
+        tr:hover { background: #f5f5f5; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge-active { background: #d4edda; color: #155724; }
+        .badge-inactive { background: #f8d7da; color: #721c24; }
+        .badge-enabled { background: #d4edda; color: #155724; }
+        .badge-disabled { background: #e2e3e5; color: #383d41; }
+        .pagination { display: flex; gap: 8px; margin-top: 16px; justify-content: center; }
+        .pagination a, .pagination span { padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; text-decoration: none; }
+        .pagination a { background: #fff; border: 1px solid #ddd; color: #1a73e8; }
+        .pagination a:hover { background: #f0f0f0; }
+        .pagination .active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+        form label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 4px; }
+        form input, form select { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px; }
+        form input:focus, form select:focus { outline: none; border-color: #1a73e8; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .footer { text-align: center; padding: 20px; color: #aaa; font-size: 0.8rem; }
+        .flash { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">News AI Agent</a></h1>
+            <nav>
+                <a href="/admin/dashboard">Dashboard</a>
+                <a href="/admin/subscribers">Subscribers</a>
+                <a href="/admin/articles">Articles</a>
+                <a href="/admin/schedules">Schedules</a>
+            </nav>
+        </div>
+    </header>
+    <div class="main">
+        <div class="container">
+            {% if message %}
+            <div class="msg msg-{{ message_type or 'info' }}">{{ message }}</div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    <div class="footer">
+        News AI Agent &mdash; Multi-language news delivery platform
+    </div>
+</body>
+</html>

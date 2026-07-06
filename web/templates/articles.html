@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Articles - News AI Agent{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">Articles</h2>
+
+<div class="card">
+    <form method="get" style="display:flex; gap:12px; align-items:end; margin-bottom:16px;">
+        <div style="flex:1;">
+            <label for="category">Category</label>
+            <select name="category" id="category" onchange="this.form.submit()">
+                <option value="">All</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {{ 'selected' if category == cat }}>{{ cat|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+
+    {% if articles %}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Source</th>
+                <th>Category</th>
+                <th>Provider</th>
+                <th>Processed</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for article in articles %}
+            <tr>
+                <td>{{ article.title[:70] }}{% if article.title|length > 70 %}...{% endif %}</td>
+                <td>{{ article.source or '-' }}</td>
+                <td><span class="badge badge-active">{{ article.category }}</span></td>
+                <td>{{ article.provider }}</td>
+                <td>{{ article.processed_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td><a href="{{ article.url }}" target="_blank" class="btn btn-sm btn-primary">Open</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}{% if category %}&category={{ category }}{% endif %}">&laquo; Prev</a>
+        {% endif %}
+        {% for p in range(1, total_pages + 1) %}
+            {% if p == page %}
+            <span class="active">{{ p }}</span>
+            {% elif p <= 3 or p > total_pages - 3 or (p >= page - 1 and p <= page + 1) %}
+            <a href="?page={{ p }}{% if category %}&category={{ category }}{% endif %}">{{ p }}</a>
+            {% elif p == 4 and page > 5 %}
+            <span>...</span>
+            {% endif %}
+        {% endfor %}
+        {% if page < total_pages %}
+        <a href="?page={{ page + 1 }}{% if category %}&category={{ category }}{% endif %}">Next &raquo;</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p style="color:#888;">No articles found.</p>
+    {% endif %}
+</div>
+{% endblock %}

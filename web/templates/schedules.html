@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Schedules - News AI Agent{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">Scheduled Jobs</h2>
+
+<div class="card">
+    <h2>Create Schedule</h2>
+    <form action="/admin/schedules/create" method="post" style="max-width: 600px;">
+        <div class="form-row">
+            <div>
+                <label for="name">Name</label>
+                <input type="text" name="name" id="name" required placeholder="Daily News Digest">
+            </div>
+            <div>
+                <label for="cron_expression">Cron Expression</label>
+                <input type="text" name="cron_expression" id="cron_expression" required placeholder="0 21 * * *" value="0 21 * * *">
+                <small style="color:#888; font-size:0.75rem;">min hour day month weekday</small>
+            </div>
+        </div>
+        <div class="form-row">
+            <div>
+                <label for="category">Category</label>
+                <select name="category" id="category">
+                    {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="provider">Provider</label>
+                <select name="provider" id="provider">
+                    {% for key, name in providers.items() %}
+                    <option value="{{ key }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div>
+                <label for="delivery_method">Delivery</label>
+                <select name="delivery_method" id="delivery_method">
+                    <option value="email">Email</option>
+                    <option value="console">Console</option>
+                </select>
+            </div>
+            <div>
+                <label for="query">Query (optional)</label>
+                <input type="text" name="query" id="query" placeholder="e.g. technology, war">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Schedule</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Existing Schedules</h2>
+    {% if schedules %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Cron</th>
+                <th>Category</th>
+                <th>Provider</th>
+                <th>Delivery</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.cron_expression }}</td>
+                <td>{{ s.category }}</td>
+                <td>{{ s.provider }}</td>
+                <td>{{ s.delivery_method }}</td>
+                <td><span class="badge {{ 'badge-enabled' if s.enabled else 'badge-disabled' }}">{{ 'Enabled' if s.enabled else 'Disabled' }}</span></td>
+                <td>
+                    <form action="/admin/schedules/{{ s.id }}/toggle" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm {{ 'btn-danger' if s.enabled else 'btn-primary' }}">
+                            {{ 'Disable' if s.enabled else 'Enable' }}
+                        </button>
+                    </form>
+                    <form action="/admin/schedules/{{ s.id }}/delete" method="post" style="display:inline;" onsubmit="return confirm('Delete this schedule?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#888;">No schedules yet. Create one above.</p>
+    {% endif %}
+</div>
+{% endblock %}

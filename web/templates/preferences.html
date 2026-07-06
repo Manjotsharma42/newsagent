@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Preferences - News AI Agent{% endblock %}
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h2 style="margin-bottom: 20px;">Your Preferences</h2>
+
+    <div class="card">
+        <form action="/preferences" method="post">
+            <input type="hidden" name="token" value="{{ subscriber.unsubscribe_token }}">
+
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" value="{{ subscriber.name or '' }}">
+
+            <div class="form-row">
+                <div>
+                    <label for="category">Category</label>
+                    <select name="category" id="category">
+                        {% for cat in categories %}
+                        <option value="{{ cat }}" {{ 'selected' if subscriber.category == cat }}>{{ cat|capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="source">Source</label>
+                    <select name="source" id="source">
+                        {% for key, name in providers.items() %}
+                        <option value="{{ key }}" {{ 'selected' if subscriber.source == key }}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div>
+                    <label for="language">Language</label>
+                    <select name="language" id="language">
+                        <option value="en" {{ 'selected' if subscriber.language == 'en' }}>English</option>
+                        <option value="es" {{ 'selected' if subscriber.language == 'es' }}>Spanish</option>
+                        <option value="fr" {{ 'selected' if subscriber.language == 'fr' }}>French</option>
+                        <option value="de" {{ 'selected' if subscriber.language == 'de' }}>German</option>
+                        <option value="hi" {{ 'selected' if subscriber.language == 'hi' }}>Hindi</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="delivery_method">Delivery</label>
+                    <select name="delivery_method" id="delivery_method">
+                        <option value="email">Email</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Save Preferences</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
